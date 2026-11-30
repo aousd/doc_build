@@ -446,8 +446,9 @@ class DocBuilder:
         # Use paths relative to artifacts_dir (the CWD when pandoc/tectonic
         # runs) so fontspec can locate fonts on any OS without drive-letter
         # issues in absolute paths.
-        fontpath = Path(os.path.relpath(front_page_dir, artifacts_dir)).as_posix() + "/"
-        dejavufontpath = Path(os.path.relpath(fonts_dir, artifacts_dir)).as_posix() + "/"
+        resolved_artifacts_dir = artifacts_dir.resolve()
+        fontpath = Path(os.path.relpath(front_page_dir, resolved_artifacts_dir)).as_posix() + "/"
+        dejavufontpath = Path(os.path.relpath(fonts_dir, resolved_artifacts_dir)).as_posix() + "/"
 
         all_filters = self.get_doc_build_filters()
         if not args.iso_xrefs:
@@ -554,7 +555,7 @@ class DocBuilder:
                         html,
                         "--toc",
                         "--standalone",
-                        "--mathml",
+                        "--math-method=mathml",
                         "--embed-resources",
                         f"--template={html_template}",
                     ]
